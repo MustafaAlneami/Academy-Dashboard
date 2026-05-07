@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Duco";
+  font-style: normal;
+  font-weight: 400;
+  src: local(""), url("../fonts/duco-l.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Duco";
+  font-style: normal;
+  font-weight: 300;
+  src: local(""), url("../fonts/duco-light.ttf") format("truetype");
+}
+
+body {
+  text-align: start;
+  font-family: "Duco";
+}
+
+.previous.list-inline-item,
+.next.list-inline-item {
+  transform: rotateZ(180deg);
+}
+
+.navbar-custom .topbar-right-menu .nav-link {
+  text-align: start !important;
+}
+
+.side-nav .menu-arrow {
+  right: auto;
+  left: 30px;
+  transform: rotateZ(180deg);
+}
+
+.side-nav-second-level li a,
+.side-nav-third-level li a {
+  padding: 8px 68px 8px 20px;
+}
+
+body[data-layout="detached"] .content-page {
+  margin-left: -15px;
+  margin-right: 0;
+}
+
+.paginate_button.page-item.previous,
+.paginate_button.page-item.next {
+  transform: rotateZ(180deg);
+}
+
+.alignToTitle {
+  float: inline-end !important;
+}
