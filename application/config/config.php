@@ -24,9 +24,37 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 
-$config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? "https" : "http");
-$config['base_url'] .= "://".$_SERVER['HTTP_HOST'];
-$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+if ( ! function_exists('academy_env'))
+{
+	function academy_env($key, $default = '')
+	{
+		$value = getenv($key);
+
+		if ($value === FALSE && isset($_SERVER[$key]))
+		{
+			$value = $_SERVER[$key];
+		}
+
+		return ($value === FALSE || $value === '') ? $default : $value;
+	}
+}
+
+$configured_base_url = academy_env('BASE_URL');
+
+if ($configured_base_url !== '')
+{
+	$config['base_url'] = rtrim($configured_base_url, '/') . '/';
+}
+else
+{
+	$forwarded_proto = isset($_SERVER['HTTP_X_FORWARDED_PROTO']) ? trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]) : '';
+	$is_https = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") || $forwarded_proto === 'https';
+	$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : academy_env('RAILWAY_PUBLIC_DOMAIN', 'localhost');
+
+	$config['base_url'] = ($is_https ? "https" : "http");
+	$config['base_url'] .= "://".$host;
+	$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -409,7 +437,7 @@ $config['same_site'] = null;
 $config['cookie_prefix']	= '';
 $config['cookie_domain']	= '';
 $config['cookie_path']		= '/';
-$config['cookie_secure']	= ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? TRUE : FALSE);
+$config['cookie_secure']	= ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]) === 'https') ? TRUE : FALSE);
 $config['cookie_httponly'] 	= FALSE;
 
 

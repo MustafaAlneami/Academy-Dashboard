@@ -73,13 +73,51 @@ defined('BASEPATH') or exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+if ( ! function_exists('academy_env'))
+{
+	function academy_env($key, $default = '')
+	{
+		$value = getenv($key);
+
+		if ($value === FALSE && isset($_SERVER[$key]))
+		{
+			$value = $_SERVER[$key];
+		}
+
+		return ($value === FALSE || $value === '') ? $default : $value;
+	}
+}
+
+$database_url = academy_env('DATABASE_URL', academy_env('MYSQL_URL'));
+$database_config = array(
+	'hostname' => academy_env('MYSQLHOST', academy_env('DB_HOST', '127.0.0.1')),
+	'port' => academy_env('MYSQLPORT', academy_env('DB_PORT', '3306')),
+	'username' => academy_env('MYSQLUSER', academy_env('DB_USERNAME', 'MYSQL_USER')),
+	'password' => academy_env('MYSQLPASSWORD', academy_env('DB_PASSWORD', 'MYSQL_PASSWORD')),
+	'database' => academy_env('MYSQLDATABASE', academy_env('DB_DATABASE', 'MY_DATABASE')),
+);
+
+if ($database_url !== '')
+{
+	$parsed_database_url = parse_url($database_url);
+
+	if (is_array($parsed_database_url))
+	{
+		isset($parsed_database_url['host']) && $database_config['hostname'] = rawurldecode($parsed_database_url['host']);
+		isset($parsed_database_url['port']) && $database_config['port'] = rawurldecode($parsed_database_url['port']);
+		isset($parsed_database_url['user']) && $database_config['username'] = rawurldecode($parsed_database_url['user']);
+		isset($parsed_database_url['pass']) && $database_config['password'] = rawurldecode($parsed_database_url['pass']);
+		isset($parsed_database_url['path']) && $database_config['database'] = ltrim(rawurldecode($parsed_database_url['path']), '/');
+	}
+}
+
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'db',
-	'dbport' => '3310',
-	'username' => 'MYSQL_USER',
-	'password' => 'MYSQL_PASSWORD',
-	'database' => 'MY_DATABASE',
+	'hostname' => $database_config['hostname'],
+	'port' => $database_config['port'],
+	'username' => $database_config['username'],
+	'password' => $database_config['password'],
+	'database' => $database_config['database'],
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
