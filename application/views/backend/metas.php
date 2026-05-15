@@ -3,4 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta content="" name="description" />
 <meta content="" name="author" />
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<?php if (is_https()): ?>
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<?php endif; ?>

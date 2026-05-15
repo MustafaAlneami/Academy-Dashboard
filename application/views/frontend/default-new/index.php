@@ -63,7 +63,9 @@ if($language_dirs){
 	<?php endif; ?>
 	<meta property="og:url" content="<?php echo current_url(); ?>" />
 	<meta property="og:type" content="Learning management system" />
-	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+		<?php if (is_https()): ?>
+			<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+		<?php endif; ?>
 	<!--Social sharing content-->
 
 	<link rel="icon" href="<?php echo base_url('uploads/system/'.get_frontend_settings('favicon')); ?>" type="image/x-icon">
