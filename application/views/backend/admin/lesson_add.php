@@ -5,22 +5,7 @@ $sections = $this->crud_model->get_section('course', $param2)->result_array();
 ?>
 <!-- SHOWING THE LESSON TYPE IN AN ALERT VIEW -->
 <div class="alert alert-info" role="alert">
-    <?php echo get_phrase("lesson_type"); ?> :
-    <strong>
-        <?php
-        if ($param3 == 'html5') {
-            echo get_phrase("video_url").' [.mp4]';
-        }elseif ($param3 == 'video') {
-            echo get_phrase("video_file");
-        }elseif ($param3 == 'youtube' || $param3 == 'academy_cloud' || $param3 == 'vimeo') {
-            echo get_phrase($param3).' '.get_phrase("video");
-        }else{
-            echo get_phrase($param3);
-        }
-        ?>.
-    </strong>
-
-    <strong><a href="#" class="ml-1" data-toggle="modal" data-dismiss="modal" onclick="showAjaxModal('<?php echo site_url('modal/popup/lesson_types/'.$param2.'/'.$param3); ?>', '<?php echo get_phrase('add_new_lesson'); ?>')"><?php echo get_phrase("change"); ?></a></strong>
+    <?php echo get_phrase("lesson_type"); ?> : <strong>YouTube <?php echo get_phrase("video"); ?></strong>
 </div>
 
 <!-- ACTUAL LESSON ADDING FORM -->
@@ -105,17 +90,8 @@ function ajax_get_video_details(video_url) {
 }
 
 function checkURLValidity(video_url) {
-    var youtubePregMatch = /^(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})(?:\S+)?$/;
-    var vimeoPregMatch = /^(http\:\/\/|https\:\/\/)?(www\.)?(vimeo\.com\/)([0-9]+)$/;
-    if (video_url.match(youtubePregMatch)) {
-        return true;
-    }
-    else if (vimeoPregMatch.test(video_url)) {
-        return true;
-    }
-    else {
-        return false;
-    }
+    var youtubePregMatch = /^(?:https?:\/\/)?(?:(?:www|m)\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?(?:.*&)?v=|watch\?.+&v=))([\w-]{11})(?:\S+)?$/;
+    return youtubePregMatch.test(video_url);
 }
 
 

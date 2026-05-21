@@ -700,7 +700,7 @@ class Api_model extends CI_Model
 			$response[$key]['section_id'] = $lesson['section_id'];
 			$response[$key]['video_type'] = ($lesson['video_type_for_mobile_application'] == "" ? "" : $lesson['video_type_for_mobile_application']);
 			$response[$key]['video_url'] = ($lesson['video_url_for_mobile_application'] == "" ? "" : $lesson['video_url_for_mobile_application']);;
-			$response[$key]['video_url_web'] = $lesson['video_url'];
+			$response[$key]['video_url_web'] = html_entity_decode($lesson['video_url'], ENT_QUOTES, 'UTF-8');
 			$response[$key]['video_type_web'] = $lesson['video_type'];
 			$response[$key]['lesson_type'] = $lesson['lesson_type'];
 			$response[$key]['is_free'] = $lesson['is_free'];
